@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurt Parrilla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box; margin: 0; padding: 0;
+    }
+
+    :root {
+      --black:     #0A0A0A;
+      --deep:      #111111;
+      --card:      #161616;
+      --border:    #2A2A2A;
+      --gold:      #C9A84C;
+      --gold-dim:  #8A6C2A;
+      --white:     #F5F3EE;
+      --muted:     #888880;
+      --display:   'Cormorant Garamond', Georgia, serif;
+      --body:      'Inter', system-ui, sans-serif;
+    }
+
+    html { 
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--body);
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      background: transparent;
+      transition: background 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-cta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 10px 24px;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .nav-cta:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle at top right, rgba(201,168,76,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .eyebrow-text {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-name span {
+      display: block;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-divider {
+      width: 60px; height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+    .hero-tagline strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 52px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #d4b060; transform: translateY(-1px); }
+
+    .btn-ghost {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.25s;
+    }
+    .btn-ghost::after {
+      content: '→';
+      font-size: 1rem;
+      transition: transform 0.25s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+
+    .status-card {
+      position: absolute;
+      bottom: 60px; right: 60px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.3s forwards;
+      z-index: 1;
+    }
+    .status-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-value {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4CAF80;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 60px; left: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.5s forwards;
+    }
+    .scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    .coming-soon {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .cs-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .cs-heading {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .cs-body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .cs-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .cs-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px 40px;
+      flex: 1;
+      min-width: 180px;
+      max-width: 220px;
+      text-align: left;
+    }
+    .cs-card-num {
+      font-family: var(--display);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .cs-card-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .cs-card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+    .footer-links a {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 22px 28px; }
+      .hero { padding: 0 28px; }
+      .status-card { display: none; }
+      .scroll-hint { left: 28px; bottom: 28px; }
+      .coming-soon { padding: 60px 28px; }
+      footer { padding: 32px 28px; }
+      .cs-cards { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="nav-logo">K · Parrilla</div>
+    <a href="mailto:hello@kurtparrilla.com" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Portfolio — Est. 2025</span>
+      </div>
+
+      <h1 class="hero-name">
+        Kurt<span>Parrilla.</span>
+      </h1>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-tagline">
+        This is the beginning of something.<br>
+        A space being built with <strong>intention</strong> — to showcase work,
+        tell stories, and make the right first impression.
+        <br><br>
+        The portfolio is on its way.
+      </p>
+
+      <div class="hero-actions">
+        <a href="mailto:hello@kurtparrilla.com" class="btn-primary">Say Hello</a>
+        <a href="#coming-soon" class="btn-ghost">What's coming</a>
+      </div>
+    </div>
+
+    <div class="status-card">
+      <span class="status-label">Status</span>
+      <span class="status-value"><span class="status-dot"></span>Site is live</span>
+      <span class="status-label" style="margin-top:8px;">Portfolio</span>
+      <span class="status-value" style="color:var(--muted); font-size:0.95rem;">Coming soon</span>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <section class="coming-soon" id="coming-soon">
+    <p class="cs-label">Under Construction</p>
+    <h2 class="cs-heading">The full portfolio is on its way.</h2>
+    <p class="cs-body">
+      Good work takes time to present properly. Check back soon — this space will feature selected projects, case studies, and more.
+    </p>
+
+    <div class="cs-cards">
+      <div class="cs-card">
+        <div class="cs-card-num">01</div>
+        <div class="cs-card-title">Projects</div>
+        <div class="cs-card-desc">Selected work and case studies, curated and presented with care.</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-num">02</div>
+        <div class="cs-card-title">About</div>
+        <div class="cs-card-desc">Background, skills, and the story behind the work.</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-num">03</div>
+        <div class="cs-card-title">Contact</div>
+        <div class="cs-card-desc">Open to conversations, collaborations, and new opportunities.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2025 Kurt Parrilla. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/kurtparrilla/">LinkedIn</a>
+      <a href="https://github.com/kurtparrilla">GitHub</a>
+      <a href="mailto:kurtparrilla41@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+</body>
+</html>
